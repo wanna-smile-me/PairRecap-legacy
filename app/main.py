@@ -48,7 +48,7 @@ def _fix_console_encoding() -> None:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(prog="GroupRecap", description="群聊年度报告生成器")
+    parser = argparse.ArgumentParser(prog="PairRecap", description="二人年度回顾 · QQ、微信与聊天文件")
     parser.add_argument("--port", type=int, default=0, help="服务端口（0 = 自动挑一个空闲的）")
     parser.add_argument("--no-browser", action="store_true", help="只起服务，不开浏览器")
     parser.add_argument("--data-dir", default="", help="数据目录（默认：程序目录下的 data）")

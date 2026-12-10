@@ -131,6 +131,7 @@ jobs:
           python tools/check_standard_interactions.py
           python tools/check_recap_polish.py
           python tools/check_site.py
+          python tools/check_pairrecap.py
 
       - name: 在 WebKit 中验证标准主题
         run: |

@@ -47,9 +47,10 @@ async function quit() {
 </script>
 
 <template>
-  <div class="app-shell">
+  <RouterView v-if="route.name === 'pair'" />
+  <div v-else class="app-shell">
     <nav class="app-rail" aria-label="工作台导航" :inert="exited">
-      <RouterLink class="rail-brand" :to="{ name: 'reports' }" aria-label="GroupRecap 首页" data-label="GroupRecap">
+      <RouterLink class="rail-brand" :to="{ name: 'pair' }" aria-label="PairRecap 首页" data-label="PairRecap">
         <img :src="groupRecapRailLogo" width="28" height="28" alt="" />
       </RouterLink>
       <div class="rail-group">

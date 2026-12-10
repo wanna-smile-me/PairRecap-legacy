@@ -23,7 +23,7 @@ def release(tag, *, prerelease=False, draft=False):
 def test_prerelease_check_compares_numeric_versions_across_pages():
     def respond(request):
         assert request.url.host == "api.github.com"
-        assert request.url.path == "/repos/ZiHuixi/GroupRecap/releases"
+        assert request.url.path == "/repos/wanna-smile-me/PairRecap/releases"
         assert "Authorization" not in request.headers
         if request.url.params["page"] == "1":
             return httpx.Response(200, json=[
@@ -38,7 +38,7 @@ def test_prerelease_check_compares_numeric_versions_across_pages():
     result = updates.check_for_update("1.0.0-rc.1", transport=httpx.MockTransport(respond))
     assert result == {"available": True, "latest": {
         "version": "1.0.0-rc.10",
-        "url": "https://github.com/ZiHuixi/GroupRecap/releases/tag/v1.0.0-rc.10",
+        "url": "https://github.com/wanna-smile-me/PairRecap/releases/tag/v1.0.0-rc.10",
         "prerelease": True,
     }}
 
@@ -126,7 +126,7 @@ def test_release_index_is_loaded_only_from_the_selected_release(tmp_path):
     result = updates.check_for_update("1.0.0", transport=httpx.MockTransport(respond))
     assert result["templateVersions"] == expected
     assert result["available"] is True
-    assert calls == ["/repos/ZiHuixi/GroupRecap/releases", f"/ZiHuixi/GroupRecap/releases/download/{tag}/{index.name}"]
+    assert calls == ["/repos/wanna-smile-me/PairRecap/releases", f"/wanna-smile-me/PairRecap/releases/download/{tag}/{index.name}"]
 
 
 @pytest.mark.parametrize("index", [

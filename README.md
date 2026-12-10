@@ -1,3 +1,82 @@
+# PairRecap · 二人之间的一年
+
+把 QQ、微信或通用聊天导出文件，整理成属于两个人的年度回顾。
+
+这是 [ZiHuixi/GroupRecap](https://github.com/ZiHuixi/GroupRecap) 的个人改编版本，保留上游 GPL-3.0-only 许可和署名。默认首页改为二人年度回顾；上游群聊功能保留在「群聊工作台」。
+
+[下载合成数据示例报告](docs/pairrecap-demo.html) · [格式与口径](docs/PAIRRECAP.md) · [验证记录](docs/PAIRRECAP_VALIDATION.md)
+
+## 二人版提供什么
+
+- **聊天来源**：QQ TXT、NapCat / OneBot 私聊 JSON、微信或 QQ 的 ChatLab 私聊 JSON / JSONL、通用 CSV / TXT。
+- **三种风格**：「日常纪事」适合朋友或伴侣，「写给彼此」偏温柔纪念册，「损友档案」偏朋友日常。已保存的报告可以修改称呼和切换风格。
+- **年度统计**：消息总量、聊天天数、连续聊天、每日热力图、月度和小时分布、双方消息与文字量、会话开场、共同用词、Emoji、消息最多的一天和跨度最长的双向会话。
+- **本机保存**：默认不收录原文节选，不保存导入的原始文件。统计快照保存在本机，报告可重开；移除后放入本机 `pair/trash`。
+- **离线交付**：导出单文件 HTML，无外部脚本、字体、图片或账号标识。用浏览器打印可保存 PDF。
+- **直接体验**：点「先看看示例」即可走完生成与导出流程，示例全部为合成记录。
+
+QQ 和微信目前均通过**已导出的私聊文件**进入二人流程；本版本没有直接读取或解密微信数据库，也没有把上游群聊采集接口冒充为私聊采集。
+
+## 启动
+
+准备 Python 3.10+、Node.js 22+，在仓库根目录运行：
+
+```sh
+python -m pip install -e ".[dev,lint]"
+npm --prefix web ci
+npm --prefix web run build
+python -m app.main
+```
+
+浏览器首页即二人工作台。使用独立数据目录：
+
+```sh
+python -m app.main --data-dir ./data-pair --port 8765
+```
+
+文件导入流程可在 Windows / Linux 使用；上游托管 QQ 采集和 Windows 打包的限制仍适用于上游群聊工作台。本仓库尚未发布二人版 Windows 安装包；上游 Release 中的 EXE 不包含这里的新功能。
+
+不启动工作台，也可以生成离线报告：
+
+```sh
+# 不提供 --input 时使用合成示例
+python -m app.pair --year 2026 --style couple --names 你 TA --out exports/our-year.html
+
+# 自己的导出文件
+python -m app.pair --input chat.json --year 2026 --style friends --out exports/our-year.html
+```
+
+## 文件格式
+
+最简单的 JSON 是消息数组：
+
+```json
+[
+  {"sender":"a","time":"2026-01-01 12:00:00","text":"新年快乐"},
+  {"sender":"b","time":"2026-01-01 12:01:00","text":"新年快乐"}
+]
+```
+
+支持秒级或毫秒级 Unix 时间戳，以及 ISO 日期时间。没有时区的时间按 UTC+8 解释。CSV 可用 `sender,time,text` 或「发送者,时间,内容」作为列名。ChatLab 请导出 `meta.type = private` 的单份私聊；消息类型按 [ChatLab v0.0.2](https://github.com/ChatLab/ChatLab/blob/main/docs/cn/standard/chatlab-format.md) 处理。更多格式、字段和统计口径见 [二人版说明](docs/PAIRRECAP.md)。
+
+## 验证
+
+```sh
+python -m pytest tests/test_pairrecap.py tests/test_api.py tests/test_updates.py
+python -m ruff check app/
+npm --prefix web test
+npm --prefix web run build
+# 浏览器验收需要 Playwright Chromium；仅使用合成数据
+python -m pip install playwright
+python -m playwright install chromium
+python tools/check_pairrecap.py
+```
+
+## 上游说明
+
+<details>
+<summary>展开原始 GroupRecap 文档（描述上游群聊功能）</summary>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/branding/grouprecap-lockup-dark.svg">
@@ -169,3 +248,5 @@ GroupRecap 采用 **GNU GPL v3.0（GPL-3.0-only）**。版权所有 © 2026 ZiHu
 感谢 [NapCat](app/napcat/NAPCAT-LICENSE)、[jieba-fast](https://github.com/deepcs233/jieba_fast)、[FastAPI](https://fastapi.tiangolo.com/)、[Vue.js](https://vuejs.org/)、[python-zstandard](https://python-zstandard.readthedocs.io/)、[Pillow](https://python-pillow.org/)、[Apache ECharts](templates/_shared/CHARTS-NOTICES.txt)、[qrcode-generator](templates/standard/vendor/qrcode-LICENSE.txt)、[QFace](templates/_shared/assets/qq-faces/NOTICE.md)、[Unicode Emoji 数据](app/measure/toolkit/UNICODE-LICENSE.txt)、[Fluent Emoji](templates/emoji-pop/assets/FLUENT-EMOJI-LICENSE.txt)、[Inter](templates/standard/assets/fonts/OFL.txt)、[Noto Sans SC](templates/standard/assets/fonts/NotoSansSC-OFL.txt) 和 [tiktoken](app/deliver/ai_data/TIKTOKEN-LICENSE.txt)。第三方组件与素材随各自声明分发。
 
 [问题与建议](https://github.com/ZiHuixi/GroupRecap/issues/new/choose) · [安全反馈](SECURITY.md) · [更新记录](docs/CHANGELOG.md)
+
+</details>

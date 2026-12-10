@@ -5,7 +5,8 @@ import { fetchPlanTemplate } from './api/plans'
 export const router = createRouter({
   history: createWebHashHistory(),
   routes: [
-    { path: '/', name: 'reports', component: () => import('./views/Reports.vue'), meta: { title: '报告列表' } },
+    { path: '/', name: 'pair', component: () => import('./views/PairRecap.vue'), meta: { title: '二人年度回顾' } },
+    { path: '/groups', name: 'reports', component: () => import('./views/Reports.vue'), meta: { title: '群聊报告列表' } },
     { path: '/new', name: 'new', component: () => import('./views/Acquire.vue'), meta: { title: '获取聊天记录', source: true } },
     { path: '/history', name: 'history', component: () => import('./views/History.vue'), meta: { title: '聊天记录' } },
     { path: '/reports/:id/candidates', name: 'candidates', component: () => import('./views/TextAudit.vue'), props: true, meta: { title: '文字审核' } },
@@ -37,6 +38,6 @@ router.beforeEach(async (to, from) => {
 
 router.afterEach((to, from, failure) => {
   if (failure) return
-  document.title = `${to.meta.title || '报告列表'} · GroupRecap`
+  document.title = `${to.meta.title || '年度回顾'} · PairRecap`
   if (to.path !== from.path) document.querySelector('.app-main')?.scrollTo(0, 0)
 })

@@ -12,10 +12,10 @@ import httpx
 from .. import __version__
 from ..versioning import parse_release_version
 
-_REPOSITORY = "ZiHuixi/GroupRecap"
+_REPOSITORY = "wanna-smile-me/PairRecap"
 _RELEASES_API = f"https://api.github.com/repos/{_REPOSITORY}/releases"
 RELEASES_PAGE = f"https://github.com/{_REPOSITORY}/releases"
-_HEADERS = {"Accept": "application/vnd.github+json", "User-Agent": "GroupRecap"}
+_HEADERS = {"Accept": "application/vnd.github+json", "User-Agent": "PairRecap"}
 RELEASE_INDEX_NAME = "grouprecap-versions.json"
 AUTO_CHECK_INTERVAL = 24 * 60 * 60
 _MAX_INDEX_BYTES = 64 * 1024
